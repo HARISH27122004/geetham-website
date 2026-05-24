@@ -1,97 +1,155 @@
-import React from 'react';
+// Footer.jsx
 import '../styles/Footer.css';
-import { scrollToSection } from '../utils/scrollTo';
 
-const Footer = () => {
+// ── Your logo ───────────────────────────────────────────────────────
+import GeethamLogo from '../logos/geetham_logo.png';
+
+const NAV_EXPLORE = [
+  { label: 'Home',       href: '/' },
+  { label: 'About Us',   href: '/about' },
+  { label: 'Our Menu',   href: '/menu' },
+  { label: 'Gallery',    href: '/gallery' },
+  { label: 'Events',     href: '/events' },
+  { label: 'Catering',   href: '/catering' },
+];
+
+const NAV_EXPERIENCE = [
+  { label: 'Dine In',          href: '/dine-in' },
+  { label: 'Takeaway',         href: '/takeaway' },
+  { label: 'Home Delivery',    href: '/delivery' },
+  { label: 'Corporate Orders', href: '/corporate' },
+  { label: 'Reservations',     href: '/reservations' },
+  { label: 'Festive Specials', href: '/specials' },
+];
+
+const CONTACT = [
+  { icon: '📍', label: 'Address',      text: 'Near Chennai International Airport,\nPallavaram, Chennai – 600 043' },
+  { icon: '📞', label: 'Reservations', text: '+91 44 1234 5678' },
+  { icon: '🕐', label: 'Hours',        text: '6:00 AM – 11:00 PM\nAll days including holidays' },
+  { icon: '✉️', label: 'Email',        text: 'info@geetham.in' },
+];
+
+/* ── Social icons as inline SVG ──────────────────────────────────── */
+const SOCIAL = [
+  {
+    label: 'Facebook',
+    href: '#',
+    svg: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Instagram',
+    href: '#',
+    svg: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+      </svg>
+    ),
+  },
+  {
+    label: 'YouTube',
+    href: '#',
+    svg: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
+        <polygon fill="#2C1F0E" points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Google Maps',
+    href: '#',
+    svg: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+        <circle cx="12" cy="10" r="3" />
+      </svg>
+    ),
+  },
+];
+
+/* ── Sub-components ─────────────────────────────────────────────── */
+
+function NavColumn({ heading, links }) {
+  return (
+    <div className="footer-col">
+      <p className="footer-col-heading">{heading}</p>
+      <ul className="footer-col-links">
+        {links.map((l) => (
+          <li key={l.label}><a href={l.href}>{l.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/* ── Main ───────────────────────────────────────────────────────── */
+
+export default function Footer() {
   return (
     <footer className="footer">
-      <div className="footer-top">
-        <div className="footer-inner">
 
-          <div className="footer-brand">
-            <div className="footer-logo">
-              <svg width="32" height="32" viewBox="0 0 28 28" fill="none">
-                <circle cx="14" cy="14" r="13" stroke="#D4AF37" strokeWidth="1.5" />
-                <path d="M8 10 Q14 6 20 10 Q14 8 8 10Z" fill="#C8102E" />
-                <path d="M7 14 Q14 10 21 14 Q14 12 7 14Z" fill="#D4AF37" />
-                <path d="M8 18 Q14 14 20 18" stroke="#D4AF37" strokeWidth="1.5" strokeLinecap="round" />
-              </svg>
-              <span>Geetham<em>Veg</em></span>
-            </div>
-            <p className="footer-tagline">
-              Indulge in Authentic Indian Food — where every meal is a celebration of tradition, taste, and togetherness.
-            </p>
-            <div className="footer-socials">
-              {['Facebook', 'Instagram', 'YouTube', 'Twitter'].map(s => (
-                <a key={s} href="#" className="social-link" aria-label={s}>{s[0]}</a>
-              ))}
-            </div>
+      <div className="footer-main">
+
+        {/* ── Brand column ── */}
+        <div className="footer-brand">
+
+          {/* Logo only — no wordmark text */}
+          <div className="footer-logo-wrap">
+            <img
+              src={GeethamLogo}
+              alt="Geetham Restaurant"
+              className="footer-logo-img"
+            />
           </div>
 
-          <div className="footer-links-group">
-            <h4>Quick Links</h4>
-            {[
-              { label: 'Home',     id: '#home' },
-              { label: 'About Us', id: '#about' },
-              { label: 'Menu',     id: '#menu' },
-              { label: 'Specials', id: '#specials' },
-              { label: 'Gallery',  id: '#gallery' },
-              { label: 'Contact',  id: '#contact' },
-            ].map(({ label, id }) => (
+          <p className="footer-brand-desc">
+            A celebrated pure vegetarian restaurant near Chennai Airport, serving
+            authentic South Indian flavours with warmth and tradition since our
+            founding.
+          </p>
+
+          {/* Social icons */}
+          <div className="footer-social-row">
+            {SOCIAL.map((s) => (
               <a
-                key={label}
-                href={id}
-                onClick={(e) => { e.preventDefault(); scrollToSection(id); }}
+                key={s.label}
+                href={s.href}
+                className="footer-social-btn"
+                aria-label={s.label}
+                title={s.label}
               >
-                {label}
+                {s.svg}
               </a>
             ))}
           </div>
 
-          <div className="footer-links-group">
-            <h4>Our Cuisine</h4>
-            {['South Indian', 'North Indian', 'Chettinad Specials', 'Thali Meals', 'Street Food', 'Desserts & Sweets'].map(item => (
-              <a key={item} href="#">{item}</a>
-            ))}
-          </div>
-
-          <div className="footer-links-group">
-            <h4>Contact</h4>
-            <div className="footer-contact-item">
-              <span>📍</span>
-              <span>15/4, 5th Avenue, Anna Nagar,<br />Chennai – 600040</span>
-            </div>
-            <div className="footer-contact-item">
-              <span>📞</span>
-              <a href="tel:7397222111">73972 22111</a>
-            </div>
-            <div className="footer-contact-item">
-              <span>💬</span>
-              <a href="tel:7397623777">73976 23777</a>
-            </div>
-            <div className="footer-contact-item">
-              <span>🕐</span>
-              <span>7:30 AM – 10:30 PM Daily</span>
-            </div>
-          </div>
-
         </div>
+
+        <NavColumn heading="Explore"    links={NAV_EXPLORE} />
+        <NavColumn heading="Experience" links={NAV_EXPERIENCE} />
+
       </div>
 
+      {/* ── Bottom bar ── */}
       <div className="footer-bottom">
-        <div className="footer-bottom-inner">
-          <span>© 2024 Geetham Veg Restaurant. All rights reserved.</span>
-          <span className="footer-made">Made with ❤️ in Chennai</span>
-          <div className="footer-legal">
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
-          </div>
+        <p className="footer-copy">
+          © {new Date().getFullYear()} Geetham Restaurant. All rights reserved.
+        </p>
+        <ul className="footer-legal">
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Use</a></li>
+        </ul>
+        <div className="footer-cert">
+          <span className="" aria-hidden="true" />
         </div>
       </div>
 
-      <div className="footer-bg-text">GEETHAM</div>
     </footer>
   );
-};
-
-export default Footer;
+}
